@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Emergence Project · Control Hub</title>
+  <meta name="description" content="All links, repos, proposals, builder tools, and personal Mac workflows for The Emergence Project and The Familiar (2027).">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#fbf9f5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      try {
+        var savedTheme = localStorage.getItem("ep-hub-theme");
+        if (savedTheme === "night" || savedTheme === "paper") {
+          doc.setAttribute("data-theme", savedTheme);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          doc.setAttribute("data-theme", "night");
+        }
+        var savedScale = parseFloat(localStorage.getItem("ep-hub-scale"));
+        if (!isNaN(savedScale) && savedScale >= 1 && savedScale <= 1.5) {
+          doc.style.setProperty("--scale", String(savedScale));
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --scale: 1.2;
+      --font-sans: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max: 1120px;
+      --gutter: clamp(20px, 4vw, 48px);
+      --radius-lg: 22px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    html,
+    html[data-theme="paper"] {
+      --bg: #fbf9f5;
+      --bg-subtle: #f3efe7;
+      --bg-code: #efeae0;
+      --ink: #171614;
+      --ink-2: #4f4a43;
+      --ink-3: #767067;
+      --hair: rgba(23, 22, 20, 0.12);
+      --hair-strong: rgba(23, 22, 20, 0.26);
+      --accent: #c53e3a;
+      --accent-soft: rgba(197, 62, 58, 0.08);
+      --signal: #236c3e;
+      --signal-soft: rgba(35, 108, 62, 0.09);
+      --solid-bg: #171614;
+      --solid-fg: #fbf9f5;
+      color-scheme: light;
+    }
+
+    html[data-theme="night"] {
+      --bg: #121116;
+      --bg-subtle: #1a1820;
+      --bg-code: #1e1c26;
+      --ink: #f4efe4;
+      --ink-2: #bdb5a8;
+      --ink-3: #8c8479;
+      --hair: rgba(244, 239, 228, 0.12);
+      --hair-strong: rgba(244, 239, 228, 0.28);
+      --accent: #f46c67;
+      --accent-soft: rgba(244, 108, 103, 0.13);
+      --signal: #8fe27a;
+      --signal-soft: rgba(143, 226, 122, 0.12);
+      --solid-bg: #f4efe4;
+      --solid-fg: #121116;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--scale));
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - var(--gutter) * 2));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .topbar__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.78rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 0.96rem;
+    }
+
+    .brand__sub {
+      color: var(--ink-3);
+      font-weight: 400;
+      font-size: 0.82rem;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      transition: color 140ms var(--ease);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .ctrls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--hair-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.28rem 0.68rem;
+      font: 500 0.75rem/1.2 var(--font-sans);
+      cursor: pointer;
+      transition: border-color 140ms var(--ease), color 140ms var(--ease), background 140ms var(--ease);
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .scale-val {
+      font: 500 0.72rem/1 var(--font-mono);
+      color: var(--ink-3);
+      min-width: 2.7rem;
+      text-align: center;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(2.8rem, 6vw, 4.6rem) 0 clamp(2rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.85rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      max-width: 20ch;
+    }
+
+    .hero h1 span {
+      color: var(--ink-3);
+      font-weight: 400;
+    }
+
+    .hero__lede {
+      margin: 1.15rem 0 0;
+      max-width: 60ch;
+      color: var(--ink-2);
+      font-size: 0.98rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.56rem 1.08rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hair-strong);
+      font: 500 0.84rem/1.2 var(--font-sans);
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink);
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+    }
+
+    .btn--solid {
+      background: var(--solid-bg);
+      color: var(--solid-fg);
+      border-color: var(--solid-bg);
+    }
+
+    .btn--solid:hover {
+      opacity: 0.88;
+    }
+
+    .btn--sm {
+      padding: 0.34rem 0.78rem;
+      font-size: 0.76rem;
+    }
+
+    /* Sections */
+    .sec {
+      padding: clamp(2.2rem, 4.5vw, 3.4rem) 0;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .sec:last-of-type {
+      border-bottom: 0;
+    }
+
+    .sec__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      gap: clamp(1.4rem, 4vw, 3.2rem);
+      align-items: start;
+    }
+
+    .sec__meta {
+      position: sticky;
+      top: 4.5rem;
+    }
+
+    .sec__num {
+      font: 500 0.72rem/1 var(--font-mono);
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.45rem;
+    }
+
+    .sec__title {
+      margin: 0;
+      font-size: 1.28rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .sec__desc {
+      margin: 0.55rem 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    /* Editorial hairline link list */
+    .rows {
+      border-top: 1px solid var(--hair);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.9rem 1.25rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .row__title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .row__title a {
+      text-decoration: underline;
+      text-decoration-color: var(--hair-strong);
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color 140ms var(--ease);
+    }
+
+    .row__title a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    .row__sub {
+      margin: 0.24rem 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    .row__url {
+      margin: 0.28rem 0 0;
+      font: 400 0.74rem/1.4 var(--font-mono);
+      color: var(--ink-3);
+      word-break: break-all;
+    }
+
+    .row__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Quiet inline note */
+    .note {
+      margin-top: 1.25rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    .note strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .note--warn {
+      background: var(--accent-soft);
+    }
+
+    /* Builder key bar */
+    .keybar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.15rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+    }
+
+    .keybar__label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-right: 0.25rem;
+    }
+
+    .keybar__input {
+      flex: 1 1 11rem;
+      min-width: 9rem;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--hair-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.42rem 0.85rem;
+      font: 400 0.82rem/1.2 var(--font-mono);
+    }
+
+    .keybar__status {
+      width: 100%;
+      margin: 0.1rem 0 0;
+      font-size: 0.76rem;
+      color: var(--ink-3);
+    }
+
+    .keybar__status.is-ready {
+      color: var(--signal);
+    }
+
+    /* Commands & Migration Checklist */
+    .steps {
+      border-top: 1px solid var(--hair);
+    }
+
+    .step {
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .step__head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .step__check {
+      margin-top: 0.2rem;
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--ink);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .step__title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+    }
+
+    .step.is-done .step__title {
+      text-decoration: line-through;
+      color: var(--ink-3);
+    }
+
+    .step__body {
+      margin: 0.35rem 0 0 1.8rem;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    .cmd {
+      margin: 0.65rem 0 0 1.8rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.68rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-code);
+      font: 400 0.76rem/1.45 var(--font-mono);
+      overflow-x: auto;
+    }
+
+    .cmd code {
+      font-family: inherit;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .inline-code {
+      font: 400 0.82em/1.2 var(--font-mono);
+      background: var(--bg-code);
+      padding: 0.12rem 0.38rem;
+      border-radius: 6px;
+    }
+
+    /* Domain map table */
+    .dtable {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.2rem;
+      font-size: 0.82rem;
+    }
+
+    .dtable th,
+    .dtable td {
+      text-align: left;
+      padding: 0.65rem 0.75rem 0.65rem 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+    }
+
+    .dtable th {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .dtable td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--hair);
+      padding: 1.8rem 0 2.8rem;
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+
+    .ftr__in {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 820px) {
+      .sec__grid {
+        grid-template-columns: 1fr;
+      }
+      .sec__meta {
+        position: static;
+      }
+      .row {
+        grid-template-columns: 1fr;
+      }
+      .row__actions {
+        justify-content: flex-start;
+      }
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="#top">
+        The Emergence Project
+        <span class="brand__sub">Control Hub</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#live-site">Live site</a>
+        <a href="#the-bench">The Bench</a>
+        <a href="#proposals">Proposals &amp; docs</a>
+        <a href="#hosting">GitHub &amp; hosting</a>
+        <a href="#personal-mac">Personal Mac</a>
+      </nav>
+      <div class="ctrls">
+        <button class="ctrl-btn" type="button" data-scale-down aria-label="Decrease text size">A-</button>
+        <span class="scale-val" data-scale-val aria-live="polite">120%</span>
+        <button class="ctrl-btn" type="button" data-scale-up aria-label="Increase text size">A+</button>
+        <button class="ctrl-btn" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Burning Man 2027 · Master Index</p>
+      <h1>One home for The Emergence Project <span>and The Familiar.</span></h1>
+      <p class="hero__lede">
+        The public website and the private builders' suite (The Bench / Spellworks) are merged into a single site and backed up in one private GitHub repository. Bookmark this page on your personal Mac and phone.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="https://theprojectemergence.org" target="_blank" rel="noopener">Open live site</a>
+        <a class="btn" href="https://familiar2027.netlify.app/bench/console/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/console/">Open The Bench</a>
+        <a class="btn" href="https://github.com/nfranchi/emergence-project" target="_blank" rel="noopener">GitHub repo</a>
+        <a class="btn" href="#personal-mac">Personal Mac setup</a>
+      </div>
+    </section>
+
+    <section class="sec" id="live-site">
+      <div class="sec__grid">
+        <div class="sec__meta">
+          <p class="sec__num">01 / Public</p>
+          <h2 class="sec__title">Live Website &amp; Domains</h2>
+          <p class="sec__desc">Share these publicly. Hosted on Netlify with zero build step.</p>
+        </div>
+        <div>
+          <div class="rows">
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://theprojectemergence.org" target="_blank" rel="noopener">Main Custom Domain</a></h3>
+                <p class="row__sub">Best public link to share. Redirects 301 straight to the live Netlify site.</p>
+                <p class="row__url">https://theprojectemergence.org</p>
+              </div>
+              <div class="row__actions">
+                <button class="btn btn--sm" type="button" data-copy="https://theprojectemergence.org">Copy</button>
+                <a class="btn btn--sm" href="https://theprojectemergence.org" target="_blank" rel="noopener">Open</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/" target="_blank" rel="noopener">Homepage: The Familiar (2027)</a></h3>
+                <p class="row__sub">Scrolling story, interactive 9-drawer cabinet, and CRT spell typewriter.</p>
+                <p class="row__url">https://familiar2027.netlify.app/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/" target="_blank" rel="noopener">Open</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/love-tram/" target="_blank" rel="noopener">The Love Tram (2025, Completed)</a></h3>
+                <p class="row__sub">Completed-work retrospective with real playa photography and video loop.</p>
+                <p class="row__url">https://familiar2027.netlify.app/love-tram/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/love-tram/" target="_blank" rel="noopener">Open</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/who-we-are/" target="_blank" rel="noopener">Who We Are &amp; History</a></h3>
+                <p class="row__sub">Non-profit overview, Dusty Cobra, Dragonfly (2022, edge of the playa), and artist bios.</p>
+                <p class="row__url">https://familiar2027.netlify.app/who-we-are/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/who-we-are/" target="_blank" rel="noopener">Open</a>
+              </div>
+            </div>
+          </div>
+
+          <table class="dtable" aria-label="Domain spelling and routing">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>theprojectemergence.org</td>
+                <td><strong>Yours (GoDaddy).</strong> Live 301 redirect to Netlify. Notice the word order: <em>project</em> before <em>emergence</em>.</td>
+              </tr>
+              <tr>
+                <td>www.theprojectemergence.org</td>
+                <td>Needs a <code class="inline-code">www</code> forwarding rule in GoDaddy, or bind the domain directly in Netlify DNS.</td>
+              </tr>
+              <tr>
+                <td>theemergenceproject.org</td>
+                <td>Unrelated parked domain. Do not share.</td>
+              </tr>
+              <tr>
+                <td>projectemergence.org</td>
+                <td>Unrelated third-party website. Do not share.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="the-bench">
+      <div class="sec__grid">
+        <div class="sec__meta">
+          <p class="sec__num">02 / Private</p>
+          <h2 class="sec__title">The Bench (Spellworks)</h2>
+          <p class="sec__desc">Merged inside the main site under <code class="inline-code">/bench/</code>. Password gated for builders only.</p>
+        </div>
+        <div>
+          <div class="keybar">
+            <label class="keybar__label" for="builder-key">Auto-unlock links in this browser</label>
+            <input class="keybar__input" id="builder-key" type="password" placeholder="Enter builder key once (stays local)" autocomplete="off" spellcheck="false">
+            <button class="btn btn--sm btn--solid" type="button" id="save-key">Save</button>
+            <button class="btn btn--sm" type="button" id="clear-key">Clear</button>
+            <p class="keybar__status" id="key-status">No key saved yet. Clicking a link below will ask for your builder key on The Bench.</p>
+          </div>
+
+          <div class="rows">
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/bench/console/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/console/">Live Console (Main Builder Tool)</a></h3>
+                <p class="row__sub">Interactive TV face, live sculpture/lighting view, collapsible typewriter drawer, 6 voices, 6 party tracks, hints, jokes, and riddles.</p>
+                <p class="row__url">https://familiar2027.netlify.app/bench/console/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm btn--solid" href="https://familiar2027.netlify.app/bench/console/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/console/">Open Console</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/bench/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/">The Bench Overview</a></h3>
+                <p class="row__sub">Landing page and architecture overview of the Familiar technical suite.</p>
+                <p class="row__url">https://familiar2027.netlify.app/bench/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/bench/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/">Open</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/bench/spellbook/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/spellbook/">Spellbook &amp; Composer</a></h3>
+                <p class="row__sub">78 grammar spells, recipes, easter eggs, and live custom spell editor.</p>
+                <p class="row__url">https://familiar2027.netlify.app/bench/spellbook/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/bench/spellbook/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/spellbook/">Open</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/bench/handbook/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/handbook/">Engineering Handbook</a></h3>
+                <p class="row__sub">Hall-effect typewriter conversion, vintage TV housing, wiring, power budget, and Raspberry Pi setup.</p>
+                <p class="row__url">https://familiar2027.netlify.app/bench/handbook/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/bench/handbook/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/handbook/">Open</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/bench/supplies/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/supplies/">Supplies Checklist</a></h3>
+                <p class="row__sub">80-part build bill of materials (clean builder view, no prices).</p>
+                <p class="row__url">https://familiar2027.netlify.app/bench/supplies/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/bench/supplies/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/supplies/">Open</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://familiar2027.netlify.app/bench/output/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/output/">Kiosk TV Face (4:3 Show Output)</a></h3>
+                <p class="row__sub">The exact full-screen CRT show output that runs on the Raspberry Pi 5 inside the head.</p>
+                <p class="row__url">https://familiar2027.netlify.app/bench/output/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://familiar2027.netlify.app/bench/output/" target="_blank" rel="noopener" data-bench-link="https://familiar2027.netlify.app/bench/output/">Open</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>Hardware testing tip:</strong> Always use the HTTPS Netlify Console link (or <code class="inline-code">http://localhost:8000</code> on your personal Mac) when testing USB keyboards, Web Serial, or Web MIDI. Plain HTTP over LAN disables browser serial APIs.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="proposals">
+      <div class="sec__grid">
+        <div class="sec__meta">
+          <p class="sec__num">03 / Docs</p>
+          <h2 class="sec__title">Proposals, Decks &amp; Team Notes</h2>
+          <p class="sec__desc">Live Google Drive links plus offline copies backed up inside <code class="inline-code">proposals/</code> in GitHub.</p>
+        </div>
+        <div>
+          <div class="rows">
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://docs.google.com/presentation/d/1x0_pM1bt2GBUjpte64_O6NeoFvVKXuF4qLqrriWw97k/edit" target="_blank" rel="noopener">The Familiar · 2027 Honoraria Proposal Deck</a></h3>
+                <p class="row__sub">25-slide Google Slides deck. Offline PDF, full concept dossier, LOI copy, and renders saved in GitHub under <code class="inline-code">proposals/the-familiar-2027/</code>.</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://docs.google.com/presentation/d/1x0_pM1bt2GBUjpte64_O6NeoFvVKXuF4qLqrriWw97k/edit" target="_blank" rel="noopener">Open Slides</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://docs.google.com/document/d/124tRTWTY5w6Nz-Qe6xXz3k-v1RvnaNiRKpCzzCEKz3E/edit" target="_blank" rel="noopener">Emergence Chat Notes (Nov 5, 2026)</a></h3>
+                <p class="row__sub">Team sync notes, Hall-effect sensor alignment, cabinet sourcing, and action items. Offline copy in <code class="inline-code">proposals/team-notes/</code>.</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://docs.google.com/document/d/124tRTWTY5w6Nz-Qe6xXz3k-v1RvnaNiRKpCzzCEKz3E/edit" target="_blank" rel="noopener">Open Doc</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://docs.google.com/spreadsheets/d/1RB1rNX0EqWxeZPcRJIdgQwI6ERXOK7p4qhbUqkB0io0/edit" target="_blank" rel="noopener">Emergence Tech Tracker</a></h3>
+                <p class="row__sub">Camp tech spreadsheet. Offline <code class="inline-code">.xlsx</code> copy in <code class="inline-code">proposals/team-notes/</code>.</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://docs.google.com/spreadsheets/d/1RB1rNX0EqWxeZPcRJIdgQwI6ERXOK7p4qhbUqkB0io0/edit" target="_blank" rel="noopener">Open Sheet</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://docs.google.com/presentation/d/1bFzjHAuz6AG0kRIKOMGZd9EpYxGWaIMIymbAvxESdNY/edit" target="_blank" rel="noopener">The Procession · 2027 Proposal Deck (Earlier Concept)</a></h3>
+                <p class="row__sub">25-figure slatted pallet concept. Offline PDF, interactive HTML deck, dossier, and renders saved in <code class="inline-code">proposals/the-procession-2027/</code>.</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://docs.google.com/presentation/d/1bFzjHAuz6AG0kRIKOMGZd9EpYxGWaIMIymbAvxESdNY/edit" target="_blank" rel="noopener">Open Slides</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="note note--warn">
+            <strong>Drive ownership reminder:</strong> The Google Slides and Docs above currently live on your work Google Drive. To edit them from your personal Google account later, open each file from work and share it with your personal Gmail (or File &gt; Make a copy from your personal account).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="hosting">
+      <div class="sec__grid">
+        <div class="sec__meta">
+          <p class="sec__num">04 / Admin</p>
+          <h2 class="sec__title">GitHub, Hosting &amp; DNS</h2>
+          <p class="sec__desc">Where the code lives and how live updates publish.</p>
+        </div>
+        <div>
+          <div class="rows">
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://github.com/nfranchi/emergence-project" target="_blank" rel="noopener">Private GitHub Repo (Everything)</a></h3>
+                <p class="row__sub">Full unified website (<code class="inline-code">site/</code>), Bench software + Pi/ESP32 firmware, offline proposal PDFs &amp; dossiers (<code class="inline-code">proposals/</code>), raw high-res photos (<code class="inline-code">assets-raw/</code>), and <code class="inline-code">netlify.toml</code>.</p>
+                <p class="row__url">https://github.com/nfranchi/emergence-project</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm btn--solid" href="https://github.com/nfranchi/emergence-project" target="_blank" rel="noopener">Open Repo</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://app.netlify.com/" target="_blank" rel="noopener">Netlify Dashboard (Site: familiar2027)</a></h3>
+                <p class="row__sub">Hosts the live site. Link to <code class="inline-code">nfranchi/emergence-project</code> once so every <code class="inline-code">git push</code> auto-publishes.</p>
+                <p class="row__url">https://app.netlify.com/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://app.netlify.com/" target="_blank" rel="noopener">Open Netlify</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://dcc.godaddy.com/" target="_blank" rel="noopener">GoDaddy Domain Manager</a></h3>
+                <p class="row__sub">Manages <code class="inline-code">theprojectemergence.org</code> DNS and forwarding.</p>
+                <p class="row__url">https://dcc.godaddy.com/</p>
+              </div>
+              <div class="row__actions">
+                <a class="btn btn--sm" href="https://dcc.godaddy.com/" target="_blank" rel="noopener">Open GoDaddy</a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <h3 class="row__title"><a href="https://github.com/nfranchi/emergence-hub" target="_blank" rel="noopener">This Control Hub (GitHub Pages)</a></h3>
+                <p class="row__sub">Standalone non-local bookmark page live at <code class="inline-code">https://nfranchi.github.io/emergence-hub/</code>.</p>
+                <p class="row__url">https://nfranchi.github.io/emergence-hub/</p>
+              </div>
+              <div class="row__actions">
+                <button class="btn btn--sm" type="button" data-copy="https://nfranchi.github.io/emergence-hub/">Copy URL</button>
+                <a class="btn btn--sm" href="https://github.com/nfranchi/emergence-hub" target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="personal-mac">
+      <div class="sec__grid">
+        <div class="sec__meta">
+          <p class="sec__num">05 / Workflow</p>
+          <h2 class="sec__title">Personal Mac Setup &amp; Updates</h2>
+          <p class="sec__desc">Check these off as you move off your work laptop. Progress saves in this browser.</p>
+        </div>
+        <div>
+          <div class="steps">
+            <div class="step" data-step="clone">
+              <div class="step__head">
+                <input class="step__check" type="checkbox" id="chk-clone">
+                <label class="step__title" for="chk-clone">1. Pull everything onto your personal Mac</label>
+              </div>
+              <p class="step__body">Open Terminal on your personal Mac and run one command (sign into GitHub when prompted, or use GitHub Desktop):</p>
+              <div class="cmd">
+                <code>git clone https://github.com/nfranchi/emergence-project.git &amp;&amp; cd emergence-project</code>
+                <button class="btn btn--sm" type="button" data-copy="git clone https://github.com/nfranchi/emergence-project.git &amp;&amp; cd emergence-project">Copy</button>
+              </div>
+            </div>
+
+            <div class="step" data-step="preview">
+              <div class="step__head">
+                <input class="step__check" type="checkbox" id="chk-preview">
+                <label class="step__title" for="chk-preview">2. Preview locally on your Mac (zero build step)</label>
+              </div>
+              <p class="step__body">Pure HTML, CSS, and vanilla JS. Run a local server from <code class="inline-code">site/</code> and open <code class="inline-code">http://localhost:8000/</code>:</p>
+              <div class="cmd">
+                <code>python3 -m http.server 8000 --directory site</code>
+                <button class="btn btn--sm" type="button" data-copy="python3 -m http.server 8000 --directory site">Copy</button>
+              </div>
+            </div>
+
+            <div class="step" data-step="tests">
+              <div class="step__head">
+                <input class="step__check" type="checkbox" id="chk-tests">
+                <label class="step__title" for="chk-tests">3. Run The Bench unit tests after editing spells or audio</label>
+              </div>
+              <p class="step__body">Verifies all 107 spell, banter, voice, and listener tests in under a second:</p>
+              <div class="cmd">
+                <code>node site/bench/tests/index.js</code>
+                <button class="btn btn--sm" type="button" data-copy="node site/bench/tests/index.js">Copy</button>
+              </div>
+            </div>
+
+            <div class="step" data-step="netlify">
+              <div class="step__head">
+                <input class="step__check" type="checkbox" id="chk-netlify">
+                <label class="step__title" for="chk-netlify">4. Link Netlify to GitHub once (kills manual zip uploads forever)</label>
+              </div>
+              <p class="step__body">In Netlify &gt; <strong>familiar2027</strong> &gt; <strong>Site configuration</strong> &gt; <strong>Build &amp; deploy</strong> &gt; <strong>Link repository</strong> &gt; choose <strong>GitHub</strong> &gt; <strong>nfranchi/emergence-project</strong>. <code class="inline-code">netlify.toml</code> already sets <code class="inline-code">publish = "site"</code>. After that, publishing any edit from your personal Mac is just:</p>
+              <div class="cmd">
+                <code>git add -A &amp;&amp; git commit -m "Update site" &amp;&amp; git push</code>
+                <button class="btn btn--sm" type="button" data-copy='git add -A &amp;&amp; git commit -m "Update site" &amp;&amp; git push'>Copy</button>
+              </div>
+            </div>
+
+            <div class="step" data-step="dns">
+              <div class="step__head">
+                <input class="step__check" type="checkbox" id="chk-dns">
+                <label class="step__title" for="chk-dns">5. Fix www and keep theprojectemergence.org in the URL bar</label>
+              </div>
+              <p class="step__body">In Netlify &gt; <strong>familiar2027</strong> &gt; <strong>Domain management</strong> &gt; <strong>Add custom domain</strong> &gt; enter <code class="inline-code">theprojectemergence.org</code>. Copy the DNS records Netlify gives you into GoDaddy (and remove the old 301 forwarding). Visitors then stay on <code class="inline-code">https://theprojectemergence.org</code> with free HTTPS and working <code class="inline-code">www</code>.</p>
+            </div>
+
+            <div class="step" data-step="drive">
+              <div class="step__head">
+                <input class="step__check" type="checkbox" id="chk-drive">
+                <label class="step__title" for="chk-drive">6. Share Google Slides &amp; Notes to your personal Gmail</label>
+              </div>
+              <p class="step__body">Offline PDFs, dossiers, renders, and the tech sheet are already inside your GitHub repo under <code class="inline-code">proposals/</code>. If you want to keep editing the live Google Slides decks from your personal Google account, share them from your work Drive to your personal Gmail and make a copy there.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap ftr__in">
+      <span>The Emergence Project · Personal Control Hub</span>
+      <span>No tracking · Settings &amp; checklist stay in your browser</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      var SCALES = [1, 1.1, 1.2, 1.3, 1.4, 1.5];
+
+      function getScale() {
+        var v = parseFloat(getComputedStyle(doc).getPropertyValue("--scale"));
+        return isNaN(v) ? 1.2 : v;
+      }
+
+      function applyScale(val) {
+        var snapped = SCALES.reduce(function (best, x) {
+          return Math.abs(x - val) < Math.abs(best - val) ? x : best;
+        }, 1.2);
+        doc.style.setProperty("--scale", String(snapped));
+        try { localStorage.setItem("ep-hub-scale", String(snapped)); } catch (e) {}
+        var label = document.querySelector("[data-scale-val]");
+        if (label) label.textContent = Math.round(snapped * 100) + "%";
+        var down = document.querySelector("[data-scale-down]");
+        var up = document.querySelector("[data-scale-up]");
+        if (down) down.disabled = snapped <= SCALES[0];
+        if (up) up.disabled = snapped >= SCALES[SCALES.length - 1];
+      }
+
+      function applyTheme(t) {
+        doc.setAttribute("data-theme", t);
+        try { localStorage.setItem("ep-hub-theme", t); } catch (e) {}
+        var btn = document.querySelector("[data-theme-toggle]");
+        if (btn) btn.textContent = t === "night" ? "Light" : "Dark";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "night" ? "#121116" : "#fbf9f5");
+      }
+
+      applyScale(getScale());
+      applyTheme(doc.getAttribute("data-theme") === "night" ? "night" : "paper");
+
+      document.querySelector("[data-scale-down]").addEventListener("click", function () {
+        var i = SCALES.findIndex(function (x) { return Math.abs(x - getScale()) < 0.01; });
+        applyScale(SCALES[Math.max(0, (i < 0 ? 2 : i) - 1)]);
+      });
+      document.querySelector("[data-scale-up]").addEventListener("click", function () {
+        var i = SCALES.findIndex(function (x) { return Math.abs(x - getScale()) < 0.01; });
+        applyScale(SCALES[Math.min(SCALES.length - 1, (i < 0 ? 2 : i) + 1)]);
+      });
+      document.querySelector("[data-theme-toggle]").addEventListener("click", function () {
+        applyTheme(doc.getAttribute("data-theme") === "night" ? "paper" : "night");
+      });
+
+      /* Copy buttons */
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        var orig = btn.textContent;
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "Copied";
+              setTimeout(function () { btn.textContent = orig; }, 1400);
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            btn.textContent = "Copied";
+            setTimeout(function () { btn.textContent = orig; }, 1400);
+          }
+        });
+      });
+
+      /* Optional local-only builder key for 1-click Bench links */
+      var KEY_STORAGE = "ep-hub-bench-key";
+      var keyInput = document.getElementById("builder-key");
+      var keyStatus = document.getElementById("key-status");
+
+      function updateBenchLinks(key) {
+        var clean = (key || "").trim();
+        document.querySelectorAll("[data-bench-link]").forEach(function (a) {
+          var base = a.getAttribute("data-bench-link");
+          a.setAttribute("href", clean ? base + "?key=" + encodeURIComponent(clean) : base);
+        });
+        if (clean) {
+          keyStatus.textContent = "Key saved in this browser. All Bench links above now auto-unlock in one click.";
+          keyStatus.classList.add("is-ready");
+        } else {
+          keyStatus.textContent = "No key saved yet. Clicking a link below will ask for your builder key on The Bench.";
+          keyStatus.classList.remove("is-ready");
+        }
+      }
+
+      try {
+        var urlParams = new URLSearchParams(window.location.search);
+        var urlKey = urlParams.get("key");
+        if (urlKey) {
+          localStorage.setItem(KEY_STORAGE, urlKey.trim());
+          urlParams.delete("key");
+          var nextUrl = window.location.pathname + (urlParams.toString() ? "?" + urlParams.toString() : "") + window.location.hash;
+          history.replaceState(null, "", nextUrl);
+        }
+        var storedKey = localStorage.getItem(KEY_STORAGE) || "";
+        if (storedKey) keyInput.value = storedKey;
+        updateBenchLinks(storedKey);
+      } catch (e) {}
+
+      document.getElementById("save-key").addEventListener("click", function () {
+        var val = keyInput.value.trim();
+        try {
+          if (val) localStorage.setItem(KEY_STORAGE, val);
+          else localStorage.removeItem(KEY_STORAGE);
+        } catch (e) {}
+        updateBenchLinks(val);
+      });
+
+      document.getElementById("clear-key").addEventListener("click", function () {
+        keyInput.value = "";
+        try { localStorage.removeItem(KEY_STORAGE); } catch (e) {}
+        updateBenchLinks("");
+      });
+
+      /* Migration checklist persistence */
+      var CHECK_PREFIX = "ep-hub-step-";
+      document.querySelectorAll(".step[data-step]").forEach(function (step) {
+        var id = step.getAttribute("data-step");
+        var cb = step.querySelector(".step__check");
+        try {
+          if (localStorage.getItem(CHECK_PREFIX + id) === "1") {
+            cb.checked = true;
+            step.classList.add("is-done");
+          }
+        } catch (e) {}
+        cb.addEventListener("change", function () {
+          step.classList.toggle("is-done", cb.checked);
+          try {
+            if (cb.checked) localStorage.setItem(CHECK_PREFIX + id, "1");
+            else localStorage.removeItem(CHECK_PREFIX + id);
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
